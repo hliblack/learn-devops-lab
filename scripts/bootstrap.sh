@@ -24,11 +24,7 @@ echo "判断 devops 用户是否存在"
 id -u devops > /dev/null 2>&1 || useradd -m -s /bin/bash devops
 
 # 为devops用户设置密码
-echo "为 devops 用户设置密码"
-passwd devops <<EOF
-123456
-123456
-EOF
+echo "已创建 devops 用户，请手动设置密码: passwd devops"
 
 # 已在组里跳过
 id -nG devops | grep -qw sudo || usermod -aG sudo devops
