@@ -2,13 +2,13 @@
 
 ## 现象
 ~~~
+两台主机 hostname 都是 jenkins、machine-id 相同
 ~~~
 ## 判断依据
 ~~~
 1、VM 111 是从 jenkins（110）克隆出来的——克隆会原样继承主机名 jenkins、Dec 7 的 authorized_keys，还有 jenkins 的 SSH 主机密钥和 machine-id
 2、还支持“克隆”的旁证：在 .121 上做免密 SSH 直接成功——而那台机器从未上传过你的公钥，除非它继承了 jenkins 的 authorized_keys。
 ~~~
-## 根因
 ~~~shellscript
 ➜ root@DESKTOP-17IHGQ6 ~ ssh -o BatchMode=yes devops@192.168.31.121 "date -Is; hostname; cat /etc/machine-id; stat -c '%y %n' /etc/machine-id /etc/ssh/ssh_host_ed25519_key"
 echo "--- jenkins 的 machine-id 对照"
@@ -21,7 +21,12 @@ ae7cd219c12e47418d9c63a9c2ff4421
 --- jenkins 的 machine-id 对照
 ae7cd219c12e47418d9c63a9c2ff4421
 ~~~
+
 ![image-20261214224906347](https://pic-mk.oss-cn-guangzhou.aliyuncs.com/obsidian/20261214224906374.png)
+
+##根因
+
+克隆继承母机身份未重置
 
 ##修复动作
 

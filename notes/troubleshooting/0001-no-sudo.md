@@ -23,7 +23,7 @@
 ~~~bash
 # 进入root用户安装sudo，并将普通用用户加入sudo，重新登录
 su - root
-sudo apt install sudo -y
+apt install sudo -y
 usermod -aG sudo devops
 ~~~
 
